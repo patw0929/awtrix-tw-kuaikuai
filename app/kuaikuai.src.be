@@ -8,6 +8,8 @@
 # @config  ink    color  "Text colour 文字顏色"       default=#FFFFFF group=Display help="The characters 乖 are always green"
 # @config  flip   number "Seconds per phrase 每句秒數" default=5 min=2 max=30 unit=s group=Display help="Long phrases stay until they have scrolled through"
 # @config  bugs   number "Bug patrol 抓蟲間隔"        default=25 min=0 max=300 unit=s group=Display help="How often a bug tries to sneak in. 0 = no bugs"
+# @config  days   bool   "Show days left 顯示倒數天數" default=true group=Display help="Show 剩 N 天 in the status rotation. Expired is always shown"
+# @config  tally  bool   "Show bug count 顯示抓蟲數" default=true group=Display help="Show the caught-bug count in the status rotation"
 #
 # Chinese glyphs: subset of Fusion Pixel Font 8px (Big5 common characters),
 #   converted to a 9-byte-per-glyph bitmap. Copyright (c) 2022, TakWolf.
@@ -68,7 +70,7 @@ class KuaiKuaiTW
   var exp_day, today, days_left, date_at
   var bag_ok, bag_old
   var bug_x, bug_at, bug_state, bug_t, sparks, blocked
-  var pray_at, prays, status_at, mode, msgs, renewed
+  var pray_at, prays, status_at, mode, msgs, renewed, show_days, show_tally
 
   def init()
     self.per = int(store.get("flip", 5)) * 1000
@@ -76,6 +78,10 @@ class KuaiKuaiTW
     self.every = int(store.get("bugs", 25)) * 1000
     self.ink = store.get("ink")
     if self.ink == nil || self.ink == 0 self.ink = 0xFFFFFF end
+    var v = store.get("days")
+    self.show_days = v == nil ? true : v
+    v = store.get("tally")
+    self.show_tally = v == nil ? true : v
     self.msgs = {}
     self.parse(store.get("words", "設備乖乖,上線乖乖"))
     self.exp_day = self.parse_date(store.get("exp", ""))
@@ -575,8 +581,10 @@ class KuaiKuaiTW
       end
     elif self.bug_state == 2 && t - self.bug_t > 900
       self.next_bug(t)
-      self.status_at = t
-      self.mode = 1             # show the count right after a catch
+      if self.show_tally
+        self.status_at = t
+        self.mode = 1           # show the count right after a catch
+      end
     elif self.bug_state == 3 && t - self.bug_t > 300
       self.next_bug(t)
     end
@@ -631,7 +639,8 @@ class KuaiKuaiTW
     if t - self.status_at > 4000
       self.status_at = t
       self.mode = (self.mode + 1) % 3
-      if self.mode == 2 && self.days_left == nil self.mode = 0 end
+      if self.mode == 1 && (!self.show_tally || old) self.mode = 2 end
+      if self.mode == 2 && (self.days_left == nil || (!self.show_days && !old)) self.mode = 0 end
     end
     var m = self.mode
     if old && m == 1 m = 0 end

@@ -45,6 +45,8 @@ Legend says an expired Kuai Kuai loses its power. Enter the best-before date pri
 | Text colour 文字顏色 | Colour of the phrase (乖 is always green) | white |
 | Seconds per phrase 每句秒數 | How long each phrase stays; long phrases stay until they have scrolled through | 5 |
 | Bug patrol 抓蟲間隔 | Seconds between bugs; 0 = no bugs | 25 |
+| Show days left 顯示倒數天數 | Include "剩 N 天" (days left) in the status rotation; "請換新" still shows once expired | on |
+| Show bug count 顯示抓蟲數 | Include the caught-bug count in the status rotation (bugs still come and get zapped) | on |
 
 The built-in Chinese font has the 5401 common Big5 characters plus full-width punctuation, letters and digits. Characters missing from the font show as a box.
 
