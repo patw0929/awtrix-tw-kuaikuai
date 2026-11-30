@@ -52,6 +52,10 @@
 
 ## 安裝
 
+最簡單的方法：打開 [AWTRIX Hub 上的 Kuai Kuai TW](https://awtrix.de/script/LeuvJHLbh6HE)，從那裡直接送到時鐘。
+
+或是自己上傳：
+
 ```bash
 curl -X PUT -H "Content-Type: text/plain" --data-binary @app/kuaikuai.be http://<時鐘 IP>/api/v1/apps/script/Kuai-Kuai-TW
 ```

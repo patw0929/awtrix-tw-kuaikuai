@@ -54,6 +54,10 @@ Ideas for phrases: 設備乖乖 (equipment), 上線乖乖 (launch), 伺服器乖
 
 ## Install
 
+The easiest way: open [Kuai Kuai TW on AWTRIX Hub](https://awtrix.de/script/LeuvJHLbh6HE) and send it to your clock from there.
+
+Or upload it yourself:
+
 ```bash
 curl -X PUT -H "Content-Type: text/plain" --data-binary @app/kuaikuai.be http://<clock-ip>/api/v1/apps/script/Kuai-Kuai-TW
 ```
